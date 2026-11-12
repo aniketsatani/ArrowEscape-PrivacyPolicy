@@ -353,10 +353,10 @@
       Arrow Escape: Puzzle Game
     </span>
     <h1>Privacy Policy</h1>
-    <p class="hero__lede">A puzzle game you can pick up and play without creating an account or handing over your personal details. Here's the plain-language rundown of what data the app touches, what our advertising partner Google AdMob sees, and the controls you have over it.</p>
+    <p class="hero__lede">A puzzle game you can pick up and play without creating an account or handing over your personal details. Here's the plain-language rundown of what data the app touches, what Google AdMob and Google Firebase see, and the controls you have over it.</p>
     <span class="hero__date">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"></rect><path d="M3 10h18M8 2v4M16 2v4"></path></svg>
-      Effective <strong>September 2, 2026</strong>
+      Effective <strong>November 12, 2026</strong>
     </span>
   </div>
 </header>
@@ -374,6 +374,10 @@
     <span class="fact-pill">
       <span class="fact-pill__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="M7 10h6M7 14h4"></path></svg></span>
       <span class="label">Ads served by Google AdMob</span>
+    </span>
+    <span class="fact-pill">
+      <span class="fact-pill__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path></svg></span>
+      <span class="label">Anonymous stats &amp; crash reports via Firebase</span>
     </span>
     <span class="fact-pill">
       <span class="fact-pill__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
@@ -405,8 +409,8 @@
       <div class="tl-marker">01</div>
       <div class="tl-card">
         <h2>Overview</h2>
-        <p>LoopBit built Arrow Escape: Puzzle Game as a self-contained puzzle game: slide the arrows out of the grid, chase stars, streaks and badges — all without an account. The game is free to play and is funded by advertising, which is served by Google AdMob. This policy exists because Google Play requires one and because you deserve to know what a game touches, even a small one. Short version: your game progress never leaves your phone, and the only data that goes anywhere is what AdMob needs to show and measure ads.</p>
-        <p class="muted">By installing or playing Arrow Escape, you're agreeing to the practices described below. If something here doesn't sit right with you, the fastest fix is also the most effective one — uninstall the app, which removes every trace of local data along with it (more on that in §4 and §7).</p>
+        <p>LoopBit built Arrow Escape: Puzzle Game as a self-contained puzzle game: slide the arrows out of the grid, chase stars, streaks, daily rewards and badges — all without an account. The game is free to play and is funded by advertising, which is served by Google AdMob. We also use Google Firebase to keep the app stable (crash reports), to understand in aggregate how the game is used, and to switch ad settings remotely. This policy exists because Google Play requires one and because you deserve to know what a game touches, even a small one. Short version: your game progress never leaves your phone, and the only data that goes anywhere is what Google's ad and Firebase services need to work.</p>
+        <p class="muted">By installing or playing Arrow Escape, you're agreeing to the practices described below and to our <a href="terms.html">Terms &amp; Conditions</a>. If something here doesn't sit right with you, the fastest fix is also the most effective one — uninstall the app, which removes every trace of local data along with it (more on that in §4 and §7).</p>
       </div>
     </article>
     <article class="tl-item" id="collect">
@@ -418,8 +422,9 @@
         <h3 class="sub">What the app stores automatically</h3>
         <p>To remember your progress between sessions, the app saves a small set of gameplay values on your device using Android's local <em>SharedPreferences</em> storage:</p>
         <ul>
-          <li>Level progress — which levels are unlocked, stars earned, moves used, lives lost</li>
+          <li>Level progress — which levels are unlocked, stars earned, moves used, lives lost, and a snapshot of an unfinished level so you can resume it</li>
           <li>Coins, total score, hint usage, and daily/weekly challenge progress</li>
+          <li>Daily rewards — which day of the 7-day reward cycle you've reached and the date you last collected</li>
           <li>Play streaks and the calendar of days you've played</li>
           <li>Your chosen avatar, avatar frame, sound/music/vibration and light-or-dark theme settings</li>
         </ul>
@@ -431,7 +436,14 @@
           <li>Device and app information — device model, operating system version, language, app version, and general network information such as your IP address (used to infer approximate, city-level location)</li>
           <li>Ad interaction data — which ads were shown, viewed, clicked or closed, and how long they were on screen</li>
         </ul>
-        <p>LoopBit never receives any of this at an individual level. What we see in the AdMob dashboard is aggregated, anonymous reporting: totals for impressions, clicks and revenue. We cannot identify you from it.</p>
+        <h3 class="sub">What Google Firebase collects</h3>
+        <p>The app includes three Firebase services, all operated by Google:</p>
+        <ul>
+          <li><strong>Firebase Crashlytics</strong> — if the app crashes or hits a serious error, it sends a crash report: the technical error details, device model, operating system and app version, available memory and disk space, the time of the crash, and a random installation identifier. Crash reports contain no gameplay data and nothing that names you.</li>
+          <li><strong>Google Analytics for Firebase</strong> — records basic, automatic usage events such as first open, session start and length, app updates, and your device type, OS version, app version, language and approximate country/region. These are linked to a random app-instance identifier and, where available, your Advertising ID.</li>
+          <li><strong>Cloud Firestore</strong> — when the app starts, it downloads a small settings file from our Firebase project that says which ad formats are switched on. Nothing about you is uploaded; like any internet request, Google's servers see your IP address while serving it.</li>
+        </ul>
+        <p>LoopBit never receives any of this at an individual level that identifies you. What we see in the AdMob and Firebase dashboards is aggregated reporting — totals for players, sessions, impressions and revenue — plus anonymous crash reports. We cannot identify you from it.</p>
         <h3 class="sub">Device permissions</h3>
         <div class="perm-list">
           <div class="perm-card">
@@ -439,14 +451,14 @@
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"></path></svg></span>
               Internet / network state
             </div>
-            <div class="perm-card__v">Lets the app load ads from Google AdMob, check Google Play for available updates, and open external links, like the Play Store listing when you tap "Rate the App."</div>
+            <div class="perm-card__v">Lets the app load ads from Google AdMob, talk to Firebase (ad settings, crash reports, usage statistics), check Google Play for available updates, and open external links, like the Play Store listing when you tap "Rate the App." Before a daily reward video, the app also makes a quick connection check (a lookup of google.com) to tell you if you're offline.</div>
           </div>
           <div class="perm-card">
             <div class="perm-card__k">
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"></path><path d="M8 7h8M8 11h8"></path><circle cx="12" cy="19" r="2"></circle></svg></span>
               Advertising ID (AD_ID)
             </div>
-            <div class="perm-card__v">Declared so the AdMob SDK can request ads. It's a resettable, non-permanent identifier — you can reset or delete it anytime in your device settings (see §7).</div>
+            <div class="perm-card__v">Declared so the AdMob SDK can request ads and so Analytics can measure them. It's a resettable, non-permanent identifier — you can reset or delete it anytime in your device settings (see §7).</div>
           </div>
           <div class="perm-card">
             <div class="perm-card__k">
@@ -462,19 +474,19 @@
       <div class="tl-marker">03</div>
       <div class="tl-card">
         <h2>How we use information</h2>
-        <p>Your gameplay data never leaves your device, so "use" on our side is limited to running the game itself: restoring your progress when you reopen the app, applying your saved settings, and calculating stats like your star count or unlocked badges.</p>
-        <p>The advertising data described in §2 is used by Google to select and display ads inside the game, limit how often you see the same ad, measure performance, and guard against click fraud. LoopBit uses only the aggregated reports to understand how the game is doing overall. We don't build our own advertising profiles, we don't track you across other apps or websites ourselves, and we never sell or rent your data — there's no personal data on our end to sell.</p>
+        <p>Your gameplay data never leaves your device, so "use" on our side is limited to running the game itself: restoring your progress when you reopen the app, applying your saved settings, and calculating stats like your star count, daily reward streak or unlocked badges.</p>
+        <p>The advertising data described in §2 is used by Google to select and display ads inside the game, limit how often you see the same ad, measure performance, and guard against click fraud. Firebase data is used to find and fix crashes and to see, in aggregate, how many people play and how the game is doing overall. We don't build our own advertising profiles, we don't track you across other apps or websites ourselves, and we never sell or rent your data — there's no personal data on our end to sell.</p>
       </div>
     </article>
     <article class="tl-item" id="storage">
       <div class="tl-marker">04</div>
       <div class="tl-card">
         <h2>Where your data lives</h2>
-        <p>Everything listed under "what the app stores automatically" in §2 stays in local storage on your device. LoopBit doesn't operate a server for this app, so there's nowhere for it to sync to even if we wanted it to. There's currently no cloud save or cross-device sync — progress made on one phone won't follow you to another.</p>
-        <p>The advertising data is a separate matter: it's handled on Google's infrastructure under Google's own policies and retention periods, not ours. We have no copy of it.</p>
+        <p>Everything listed under "what the app stores automatically" in §2 stays in local storage on your device. LoopBit doesn't run its own servers. The only online service we configure is a Google Firebase project, which holds the app's ad settings and receives the crash reports and usage statistics described in §2 — it does not store your game progress. There's currently no cloud save or cross-device sync — progress made on one phone won't follow you to another.</p>
+        <p>Advertising and Firebase data are handled on Google's infrastructure under Google's own policies and retention periods (for example, Crashlytics keeps crash reports for a limited time, typically up to 90 days). We have no separate copy of it.</p>
         <div class="callout">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>
-          <p>Uninstalling the app deletes your local game data permanently. Since it never left your device, there's no separate copy anywhere for us to remove. To reset what advertisers know, delete or reset your Advertising ID in your device settings (§7).</p>
+          <p>Uninstalling the app deletes your local game data permanently — coins, progress and daily reward streak included. Since it never left your device, there's no separate copy anywhere for us to restore or remove. To reset what advertisers know, delete or reset your Advertising ID in your device settings (§7).</p>
         </div>
       </div>
     </article>
@@ -483,12 +495,14 @@
       <div class="tl-card">
         <h2>Advertising &amp; third-party services</h2>
         <h3 class="sub">Google AdMob</h3>
-        <p>Arrow Escape is free because it shows ads, and those ads are delivered by <strong>Google AdMob</strong> — banner, interstitial and rewarded formats. Rewarded ads are always optional: you only see one if you choose to watch it in exchange for a hint, a life, or coins.</p>
+        <p>Arrow Escape is free because it shows ads, and those ads are delivered by <strong>Google AdMob</strong> — banner, interstitial and rewarded video formats. A full-screen ad may appear between levels. Ads that give you something in return — a hint, an extra life, or your daily reward coins — are always optional: you only see one if you tap to watch it, and the reward is given once the video is finished.</p>
         <p>AdMob's handling of the data in §2 is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and the <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">"How Google uses information from sites or apps that use our services"</a> notice. Google may use the Advertising ID to show you personalised ads based on your interests, unless you turn that off — see §7 for how.</p>
+        <h3 class="sub">Google Firebase</h3>
+        <p>Crashlytics, Google Analytics for Firebase and Cloud Firestore are provided by Google. Their data handling is described in <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a> and Google's Privacy Policy linked above.</p>
         <h3 class="sub">Google Play services</h3>
         <p>Used for the in-app update check and to hand off to the Play Store when you tap "Rate the App." That interaction is also governed by Google's Privacy Policy above.</p>
         <h3 class="sub">If anything else changes</h3>
-        <p>Arrow Escape does not currently include any analytics SDK or account system. As the game grows we may add analytics (for example, Firebase Analytics) or an optional cloud-save account. Neither is switched on today. If we do turn any of it on, we'll update this policy first, move the "Effective" date at the top of this page, and — wherever the law requires it — ask for your consent before the feature activates.</p>
+        <p>Arrow Escape does not include any account system, cloud save, or in-app purchases. If we ever add any of these, or another analytics or advertising partner, we'll update this policy first, move the "Effective" date at the top of this page, and — wherever the law requires it — ask for your consent before the feature activates.</p>
       </div>
     </article>
     <article class="tl-item" id="children">
@@ -506,10 +520,10 @@
         <ul>
           <li><strong>Turn off personalised ads</strong> — on most Android devices, open <em>Settings → Google → All services → Ads</em>, then choose "Delete advertising ID" or "Opt out of Ads Personalisation." You'll still see ads in the game, but they won't be based on your interests.</li>
           <li><strong>Reset your Advertising ID</strong> — in the same screen, "Reset advertising ID" gives you a fresh identifier and disconnects you from the old profile.</li>
-          <li><strong>Consent choices</strong> — if you're in a region where a consent prompt is shown (for example the EEA or UK), your selection there controls whether personalised ads are used. You can change it later from the Settings screen in the app where that prompt is available.</li>
-          <li><strong>Permissions</strong> — turn off network access or vibration anytime in your device's app settings. Disabling network access means ads won't load, the app stops checking for updates, and it can't open outbound links.</li>
+          <li><strong>If you're in the EEA, UK or Switzerland</strong> — the app doesn't currently show its own consent prompt. Where local law requires consent for personalised advertising, Google limits the ads it serves to non-personalised or limited ads unless valid consent is available.</li>
+          <li><strong>Permissions</strong> — turn off network access or vibration anytime in your device's app settings. Disabling network access means ads won't load, crash reports and usage statistics aren't sent, daily rewards can't be collected, the app stops checking for updates, and it can't open outbound links.</li>
           <li><strong>In-app settings</strong> — sound, music, haptics and light/dark theme are all adjustable directly from the Settings screen.</li>
-          <li><strong>Deleting your data</strong> — uninstall the app. Because your game data lives in local storage, that single action removes it completely.</li>
+          <li><strong>Deleting your data</strong> — uninstall the app. Because your game data lives in local storage, that single action removes it completely. For data held by Google (ads, Firebase), use the controls above or contact us (§10) and we'll help where we can.</li>
         </ul>
       </div>
     </article>
@@ -517,14 +531,14 @@
       <div class="tl-marker">08</div>
       <div class="tl-card">
         <h2>Security</h2>
-        <p>Because gameplay data never leaves your device, it's protected by whatever passcode, biometric lock, or encryption your device already uses. Ad requests travel over encrypted connections to Google's servers. We follow ordinary secure-development practice for everything we build, but no method of storage or transmission is ever 100% guaranteed — so your device's own security is, in effect, the app's security too.</p>
+        <p>Because gameplay data never leaves your device, it's protected by whatever passcode, biometric lock, or encryption your device already uses. Ad requests and Firebase traffic travel over encrypted connections to Google's servers. We follow ordinary secure-development practice for everything we build, but no method of storage or transmission is ever 100% guaranteed — so your device's own security is, in effect, the app's security too.</p>
       </div>
     </article>
     <article class="tl-item" id="changes">
       <div class="tl-marker">09</div>
       <div class="tl-card">
         <h2>Changes to this policy</h2>
-        <p>We'll post updates on this page and refresh the "Effective" date at the top whenever something meaningful changes — most likely if we ever switch on analytics or accounts, or change advertising partners (see §5). Continuing to use Arrow Escape after an update means you accept the revised policy.</p>
+        <p>We'll post updates on this page and refresh the "Effective" date at the top whenever something meaningful changes — most likely if we ever add accounts or cloud saves, or change advertising or analytics partners (see §5). Continuing to use Arrow Escape after an update means you accept the revised policy.</p>
       </div>
     </article>
   </div>
